@@ -235,4 +235,4 @@ with tab2:
                     "- Bill uses the PUCSL domestic tariff effective 11 May 2026 plus 2.5% SSCL, for a 30-day month.")
 
 st.divider()
-st.caption("T. Ishanthan · 2020/ICTS/53 · Machine Learning Project (ICAE 03)")
+st.caption("T. Ishanthan · 2020/ICTS/53")
