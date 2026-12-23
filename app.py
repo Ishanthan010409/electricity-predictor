@@ -1,9 +1,11 @@
+import base64
+
 import altair as alt
 import joblib
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Household Electricity Predictor", page_icon="⚡", layout="wide")
+st.set_page_config(page_title="Household Electricity Predictor", page_icon=":material/electric_meter:", layout="wide")
 
 # ---------- 1. Fixed values (EDA + evaluation results) ----------
 AVG_ALL, AVG_NO_AC, AVG_AC = 123, 103, 248       # survey averages (units/month)
@@ -58,9 +60,31 @@ TEXT = {
 MODEL_TYPES = ["Single House - Single Floor", "Single House - Double Floor",
                "Single House - More than 2 floors", "Flat", "Other"]
 
-# ---------- 3. Style ----------
+# ---------- 3. Logo (current meter) + style ----------
+LOGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 112">
+<defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFCFC"/>
+<stop offset="1" stop-color="#C3CECC"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F4744"/>
+<stop offset="1" stop-color="#17211F"/></linearGradient></defs>
+<path d="M30 92v18M42 92v18M54 92v18M66 92v18" stroke="#17211F" stroke-width="5"/>
+<path d="M54 92v18" stroke="#B3261E" stroke-width="5"/>
+<rect x="5" y="3" width="86" height="80" rx="11" fill="url(#c)" stroke="#7F918E" stroke-width="2"/>
+<rect x="17" y="80" width="62" height="19" rx="4" fill="#8FA19E" stroke="#6C7F7C" stroke-width="2"/>
+<circle cx="27" cy="89.500" r="3" fill="#DCE4E2"/><circle cx="69" cy="89.500" r="3" fill="#DCE4E2"/>
+<rect x="14" y="13" width="68" height="27" rx="4" fill="url(#g)"/>
+<g fill="#F4F6F5"><rect x="18" y="17" width="13" height="19" rx="2"/><rect x="34" y="17" width="13" height="19" rx="2"/>
+<rect x="50" y="17" width="13" height="19" rx="2"/></g><rect x="66" y="17" width="13" height="19" rx="2" fill="#B3261E"/>
+<g font-family="Arial" font-weight="700" font-size="15" text-anchor="middle" fill="#17211F">
+<text x="24.500" y="32">0</text><text x="40.500" y="32">1</text><text x="56.500" y="32">2</text>
+<text x="72.500" y="32" fill="#fff">3</text></g>
+<path d="M52 45 34 64h12l-4 15 20-21H49z" fill="#F2A900" stroke="#B87D00" stroke-width="1.500" stroke-linejoin="round"/>
+<circle cx="75" cy="70" r="3.500" fill="#D93025"/></svg>"""
+LOGO_URL = "data:image/svg+xml;base64," + base64.b64encode(LOGO.encode()).decode()
+
 st.markdown("""<style>
 .block-container {max-width: 1180px; padding-top: 3.2rem;}
+.head {display: flex; align-items: center; gap: 1.1rem;}
+.head img {width: 68px; flex: none;}
 .head h1 {font-size: 2.3rem; line-height: 1.25; padding: 0; margin: 0;}
 .head p {margin: .5rem 0 0; opacity: .75;}
 .label {font-size: .95rem; opacity: .75; margin-bottom: .5rem;}
@@ -103,7 +127,8 @@ def monthly_bill(units):
 h1, h2 = st.columns([4, 1])
 lang = h2.radio("Language", list(TEXT), horizontal=True, label_visibility="collapsed")
 t = TEXT[lang]
-h1.markdown(f"<div class='head'><h1>⚡ {t['title']}</h1><p>{t['sub']}</p></div>",
+h1.markdown(f"<div class='head'><img src='{LOGO_URL}' alt=''><div><h1>{t['title']}</h1>"
+            f"<p>{t['sub']}</p></div></div>",
             unsafe_allow_html=True)
 tab1, tab2 = st.tabs([t["tab1"], t["tab2"]])
 
@@ -210,4 +235,4 @@ with tab2:
                     "- Bill uses the PUCSL domestic tariff effective 11 May 2026 plus 2.5% SSCL, for a 30-day month.")
 
 st.divider()
-st.caption("A.U.M. Ahsan · 2020/ICTS/24 · Machine Learning Project (ICAE 03)")
+st.caption("T. Ishanthan · 2020/ICTS/53 · Machine Learning Project (ICAE 03)")
