@@ -64,39 +64,43 @@ MODEL_TYPES = ["Single House - Single Floor", "Single House - Double Floor",
 LOGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 112">
 <defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFCFC"/>
 <stop offset="1" stop-color="#C3CECC"/></linearGradient>
-<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F4744"/>
-<stop offset="1" stop-color="#17211F"/></linearGradient></defs>
-<path d="M30 92v18M42 92v18M54 92v18M66 92v18" stroke="#17211F" stroke-width="5"/>
-<path d="M54 92v18" stroke="#B3261E" stroke-width="5"/>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24457C"/>
+<stop offset="1" stop-color="#10264A"/></linearGradient></defs>
+<path d="M30 92v18M42 92v18M54 92v18M66 92v18" stroke="#8FA3C2" stroke-width="5"/>
+<path d="M54 92v18" stroke="#10B981" stroke-width="5"/>
 <rect x="5" y="3" width="86" height="80" rx="11" fill="url(#c)" stroke="#7F918E" stroke-width="2"/>
 <rect x="17" y="80" width="62" height="19" rx="4" fill="#8FA19E" stroke="#6C7F7C" stroke-width="2"/>
 <circle cx="27" cy="89.500" r="3" fill="#DCE4E2"/><circle cx="69" cy="89.500" r="3" fill="#DCE4E2"/>
 <rect x="14" y="13" width="68" height="27" rx="4" fill="url(#g)"/>
 <g fill="#F4F6F5"><rect x="18" y="17" width="13" height="19" rx="2"/><rect x="34" y="17" width="13" height="19" rx="2"/>
-<rect x="50" y="17" width="13" height="19" rx="2"/></g><rect x="66" y="17" width="13" height="19" rx="2" fill="#B3261E"/>
-<g font-family="Arial" font-weight="700" font-size="15" text-anchor="middle" fill="#17211F">
+<rect x="50" y="17" width="13" height="19" rx="2"/></g><rect x="66" y="17" width="13" height="19" rx="2" fill="#047857"/>
+<g font-family="Arial" font-weight="700" font-size="15" text-anchor="middle" fill="#10264A">
 <text x="24.500" y="32">0</text><text x="40.500" y="32">1</text><text x="56.500" y="32">2</text>
 <text x="72.500" y="32" fill="#fff">3</text></g>
 <path d="M52 45 34 64h12l-4 15 20-21H49z" fill="#F2A900" stroke="#B87D00" stroke-width="1.500" stroke-linejoin="round"/>
-<circle cx="75" cy="70" r="3.500" fill="#D93025"/></svg>"""
+<circle cx="75" cy="70" r="3.500" fill="#10B981"/></svg>"""
 LOGO_URL = "data:image/svg+xml;base64," + base64.b64encode(LOGO.encode()).decode()
 
 st.markdown("""<style>
 .block-container {max-width: 1180px; padding-top: 3.2rem;}
+[data-testid="stHorizontalBlock"]:has(.head) {background: #10264A; border-bottom: 5px solid #10B981;
+    border-radius: 10px; padding: 1.4rem 1.6rem; align-items: center;}
+[data-testid="stHorizontalBlock"]:has(.head) :is(h1, p) {color: #fff;}
+h2, h3 {color: #10264A;}
 .head {display: flex; align-items: center; gap: 1.1rem;}
 .head img {width: 68px; flex: none;}
 .head h1 {font-size: 2.3rem; line-height: 1.25; padding: 0; margin: 0;}
 .head p {margin: .5rem 0 0; opacity: .75;}
 .label {font-size: .95rem; opacity: .75; margin-bottom: .5rem;}
 .meter {display: flex; align-items: flex-end; gap: 5px; flex-wrap: wrap;}
-.meter b {background: #17211F; color: #fff; font: 600 2.7rem/1 Consolas, Menlo, monospace;
+.meter b {background: #10264A; color: #fff; font: 600 2.7rem/1 Consolas, Menlo, monospace;
           padding: .6rem .7rem; border-radius: 5px;}
-.meter b:nth-of-type(4) {background: #B3261E;}
+.meter b:nth-of-type(4) {background: #047857;}
 .meter span {margin-left: .5rem; font-size: 1.1rem;}
 .slabs {display: flex; gap: 4px; margin: .2rem 0 1rem;}
 .slabs div {flex: 1; text-align: center; font-size: .82rem; padding: .4rem 0;
-            border-radius: 4px; background: rgba(11,93,91,.10); white-space: nowrap;}
-.slabs .on {background: #0B5D5B; color: #fff; font-weight: 600;}
+            border-radius: 4px; background: rgba(16,38,74,.09); white-space: nowrap;}
+.slabs .on {background: #047857; color: #fff; font-weight: 600;}
 </style>""", unsafe_allow_html=True)
 
 
@@ -193,7 +197,7 @@ with tab1:
                 x=alt.X("units:Q", title=None, axis=None,
                         scale=alt.Scale(domain=[0, max(units, AVG_AC) * 1.15])))
             bars = base.mark_bar(cornerRadiusEnd=3, height=22).encode(
-                color=alt.condition("datum.mine", alt.value("#0B5D5B"), alt.value("#A9BDBA")))
+                color=alt.condition("datum.mine", alt.value("#047857"), alt.value("#8FA3C2")))
             nums = base.mark_text(align="left", dx=6, fontSize=13).encode(text="units:Q")
             st.altair_chart((bars + nums).properties(height=170))
 
@@ -235,4 +239,4 @@ with tab2:
                     "- Bill uses the PUCSL domestic tariff effective 11 May 2026 plus 2.5% SSCL, for a 30-day month.")
 
 st.divider()
-st.caption("T. Ishanthan · 2020/ICTS/53")
+st.caption("T. Ishanthan · 2020/ICTS/53 · Machine Learning Project (ICAE 03)")
